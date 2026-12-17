@@ -80,9 +80,10 @@ def select_batch(db: Session, s: LLMSettings) -> list[Post]:
     """Gate: only posts the built-in classifier rated important (priority >= T) or was unsure about (confidence < T),
     plus posts the provider judged before their image text was read."""
     cur, err = Classification, aliased(Classification)
+    # Row IDs preserve insertion order even when the clock repeats or moves backward.
     attempts = (select(func.count()).select_from(err)
                 .where(err.post_id == Post.id, err.is_current.is_(False), err.error.is_not(None), err.provider == s.provider,
-                       err.created_at > cur.created_at)
+                       err.id > cur.id)
                 .correlate(Post, cur).scalar_subquery())
     seen = aliased(Classification)
     judged = (select(seen.id).where(seen.post_id == Post.id, seen.provider != "builtin", seen.error.is_(None))

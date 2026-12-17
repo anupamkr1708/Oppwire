@@ -1,7 +1,11 @@
+from datetime import timedelta
+from itertools import count
+
 import pytest
 from sqlalchemy import select
 
 from conftest import make_post
+from oppwire.db import utcnow
 from oppwire.llm.base import NotAuthenticated, NotConfigured, ProviderError, RateLimited
 from oppwire.models import Classification
 from oppwire.schemas import ClassificationOut, post_id
@@ -124,7 +128,11 @@ async def test_rerunning_is_idempotent(ctx):
         assert sum(r.is_current for r in ctx.rows(i)) == 1
 
 
-async def test_failures_are_recorded_and_capped_then_reclassify_reopens(ctx):
+@pytest.mark.parametrize("step", [1, 0, -1], ids=["forward", "same-tick", "backward"])
+async def test_failures_are_recorded_and_capped_then_reclassify_reopens(ctx, monkeypatch, step):
+    start = utcnow()
+    ticks = count(0, step)
+    monkeypatch.setattr("oppwire.llm.worker.utcnow", lambda: start + timedelta(seconds=next(ticks)))
     (a,) = ctx.ingest(HIRING)
     ctx.configure(max_batches_per_hour=0)
     ctx.provider.fail = ProviderError("model exploded")

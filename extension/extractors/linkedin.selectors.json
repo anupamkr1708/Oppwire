@@ -4,6 +4,5 @@
   "author": ".update-components-actor__title span[aria-hidden='true'], .update-components-actor__name",
   "authorLink": "a.update-components-actor__meta-link, a.update-components-actor__container-link",
   "image": ".update-components-image img, .update-components-article img",
-  "video": "video",
-  "urnPattern": "^urn:li:activity:(\\d+)$"
+  "video": "video"
 }

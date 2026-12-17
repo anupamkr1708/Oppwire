@@ -13,7 +13,7 @@ export const extractor = {
   findPostNodes: (root) => outermost([...root.querySelectorAll(selectors.postNode)]),
   parse(node) {
     const urn = node.getAttribute('data-urn') ?? '';
-    const m = urn.match(new RegExp(selectors.urnPattern));
+    const m = urn.match(/^urn:li:activity:(\d+)$/);
     if (!m) return null;
     const text = readText(first(node, selectors.text));
     const video = first(node, selectors.video);

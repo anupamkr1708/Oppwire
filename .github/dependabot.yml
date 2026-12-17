@@ -1,8 +1,8 @@
 version: 2
 updates:
-  - { package-ecosystem: npm, directory: /app, schedule: { interval: monthly } }
-  - { package-ecosystem: npm, directory: /extension, schedule: { interval: monthly } }
-  - { package-ecosystem: npm, directory: /landing, schedule: { interval: monthly } }
-  - { package-ecosystem: uv, directory: /backend, schedule: { interval: monthly } }
-  - { package-ecosystem: cargo, directory: /app/src-tauri, schedule: { interval: monthly } }
-  - { package-ecosystem: github-actions, directory: /, schedule: { interval: monthly } }
+  - { package-ecosystem: npm, directory: /app, schedule: { interval: monthly }, cooldown: { default-days: 7 } }
+  - { package-ecosystem: npm, directory: /extension, schedule: { interval: monthly }, cooldown: { default-days: 7 } }
+  - { package-ecosystem: npm, directory: /landing, schedule: { interval: monthly }, cooldown: { default-days: 7 } }
+  - { package-ecosystem: uv, directory: /backend, schedule: { interval: monthly }, cooldown: { default-days: 7 } }
+  - { package-ecosystem: cargo, directory: /app/src-tauri, schedule: { interval: monthly }, cooldown: { default-days: 7 } }
+  - { package-ecosystem: github-actions, directory: /, schedule: { interval: monthly }, cooldown: { default-days: 7 } }

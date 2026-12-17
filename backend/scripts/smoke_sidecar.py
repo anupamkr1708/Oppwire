@@ -20,8 +20,8 @@ def healthy(port: int) -> bool:
         return False
 
 
-def main(binary: str) -> None:
-    binary = os.path.realpath(binary)  # absolute, so a bare name is never looked up on PATH
+def main(binary_arg: str) -> None:
+    binary = os.path.realpath(binary_arg)  # absolute, so a bare name is never looked up on PATH
     if not (os.path.isfile(binary) and os.access(binary, os.X_OK)):
         sys.exit(f"not an executable file: {binary}")
     with socket.socket() as s:

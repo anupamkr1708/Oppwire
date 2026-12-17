@@ -4,6 +4,5 @@
   "user": "[data-testid='User-Name'], [id$='-author']",
   "time": "time[datetime], a[id$='-time']",
   "image": "[data-testid='tweetPhoto'] img, [id$='-attachments'] img[src*='pbs.twimg.com/media/']",
-  "video": "[data-testid='videoPlayer'] video, [id$='-attachments'] video",
-  "statusPath": "/status/(\\d+)"
+  "video": "[data-testid='videoPlayer'] video, [id$='-attachments'] video"
 }

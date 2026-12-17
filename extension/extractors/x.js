@@ -9,7 +9,7 @@ export const extractor = {
     // The first time match in DOM order belongs to the main tweet (a quoted tweet's comes later).
     const time = first(node, selectors.time);
     const link = time?.closest('a');
-    const m = link?.getAttribute('href')?.match(new RegExp(selectors.statusPath));
+    const m = link?.getAttribute('href')?.match(/\/status\/(\d+)/);
     if (!m) return null; // promoted tweets and placeholders have no permalink
     const userEl = first(node, selectors.user);
     const profile = userEl?.querySelector('a[href^="/"]');

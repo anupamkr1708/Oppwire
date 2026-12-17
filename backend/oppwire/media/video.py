@@ -6,6 +6,7 @@ shown: they never include urls or what the platform sent back.
 from __future__ import annotations
 
 import json
+import logging
 import re
 import tempfile
 import threading
@@ -13,6 +14,8 @@ from pathlib import Path
 from urllib.parse import urlsplit
 
 from .fetch import MediaError
+
+log = logging.getLogger(__name__)
 
 MAX_SECONDS = 15 * 60
 MAX_BYTES = 200 * 1024 * 1024
@@ -103,8 +106,9 @@ def transcribe(path: Path, stop: threading.Event) -> str:
             lines.append(segment.text.strip())
     except (Skip, Unavailable):
         raise
-    except Exception as e:
-        raise MediaError(f"The audio could not be read ({type(e).__name__}).") from None
+    except Exception:
+        log.exception("transcription failed")  # the detail stays in the log, not in the message the user sees
+        raise MediaError("The audio could not be read.") from None
     return "\n".join(lines)
 
 

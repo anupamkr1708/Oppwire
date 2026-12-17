@@ -68,8 +68,16 @@ def pick_track(info: dict) -> str | None:
 
 
 def parse_json3(data: bytes) -> str:
-    events = json.loads(data).get("events", [])
-    lines = ("".join(s.get("utf8", "") for s in e.get("segs", [])).strip() for e in events)
+    try:
+        payload = json.loads(data)
+    except (json.JSONDecodeError, UnicodeDecodeError):
+        raise MediaError("The video captions could not be read.") from None
+    if not isinstance(payload, dict):
+        raise MediaError("The video captions could not be read.")
+    try:
+        lines = ["".join(s.get("utf8", "") for s in e.get("segs", [])).strip() for e in payload.get("events", [])]
+    except (AttributeError, TypeError):  # events, an event, segs or utf8 has the wrong shape
+        raise MediaError("The video captions could not be read.") from None
     return "\n".join(line for line in lines if line)
 
 
@@ -136,10 +144,10 @@ def read_video(url: str, captions: bool, speech: bool, browser: str | None, stop
         try:
             with yt_dlp.YoutubeDL(options) as ydl:
                 info = ydl.extract_info(url, download=False)
-                if "entries" in info:  # a carousel or a post with several videos: the first one
-                    info = next(iter(info["entries"]), None)
-                    if info is None:
-                        raise MediaError("The post has no video.")
+                if info is not None and "entries" in info:  # a carousel or a post with several videos: the first one
+                    info = next(iter(info["entries"] or ()), None)
+                if info is None:
+                    raise MediaError("The post has no video.")
                 if info.get("is_live"):
                     raise Skip("Live videos are not read.")
                 if captions and (track := pick_track(info)) and track.startswith("https://www.youtube.com/"):

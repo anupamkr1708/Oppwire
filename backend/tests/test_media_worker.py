@@ -423,7 +423,7 @@ async def test_longest_caption_and_image_text_both_reach_the_provider(ctx):
     pid = await ctx.add(text="c" * 9000)
     with ctx.app.state.session_factory() as s:
         p = s.get(Post, pid)
-        p.media_text = "m" * 1999 + "E"
+        p.media_text = f'{"m" * 1999}E'
         s.commit()
     with ctx.app.state.session_factory() as s:
         view = _view(s.get(Post, pid))

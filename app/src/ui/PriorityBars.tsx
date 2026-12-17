@@ -1,7 +1,7 @@
 import { cx } from './cx';
 import type { PriorityBarsProps } from './types';
 
-export function PriorityBars({ value, showValue }: PriorityBarsProps) {
+export function PriorityBars({ value, isValueShown: showValue }: PriorityBarsProps) {
   const v = Math.max(0, Math.min(5, value || 0));
   const label = `Priority ${v} of 5`;
   return (

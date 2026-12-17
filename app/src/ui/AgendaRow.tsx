@@ -4,7 +4,7 @@ import { DeadlineChip } from './DeadlineChip';
 import { SourceGlyph } from './SourceGlyph';
 import type { AgendaRowProps } from './types';
 
-export function AgendaRow({ date, time, title, category, source, location, daysLeft, hoursLeft, verb, selected, onSelect }: AgendaRowProps) {
+export function AgendaRow({ date, time, title, category, source, location, daysLeft, hoursLeft, verb, isSelected: selected, onSelect }: AgendaRowProps) {
   return (
     <div className={cx('ow-agenda', selected && 'is-selected')} tabIndex={0} aria-selected={selected ? 'true' : undefined} onClick={onSelect}>
       <div className="ow-agenda__when"><span className="ow-agenda__date">{date}</span>{time ? <span className="ow-agenda__time">{time}</span> : null}</div>
@@ -13,7 +13,7 @@ export function AgendaRow({ date, time, title, category, source, location, daysL
         <span className="ow-agenda__title">{title}</span>
         <span className="ow-agenda__meta">
           <CategoryChip category={category} />
-          {source ? <SourceGlyph source={source} withName /> : null}
+          {source ? <SourceGlyph source={source} hasName /> : null}
           {location ? <span className="ow-agenda__loc">{location}</span> : null}
         </span>
       </div>

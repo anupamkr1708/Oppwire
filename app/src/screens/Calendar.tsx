@@ -49,9 +49,9 @@ export function Calendar() {
         <h1 className="title-lg">Calendar</h1>
         {view === 'month' ? (
           <div className="rowflex">
-            <Tooltip content="Previous month" side="bottom"><Button variant="ghost" size="sm" iconOnly icon="chevron-left" aria-label="Previous month" onClick={() => step(-1)} /></Tooltip>
+            <Tooltip content="Previous month" side="bottom"><Button variant="ghost" size="sm" isIconOnly icon="chevron-left" aria-label="Previous month" onClick={() => step(-1)} /></Tooltip>
             <span className="body-strong" aria-live="polite">{MONTH.format(month)}</span>
-            <Tooltip content="Next month" side="bottom"><Button variant="ghost" size="sm" iconOnly icon="chevron-right" aria-label="Next month" onClick={() => step(1)} /></Tooltip>
+            <Tooltip content="Next month" side="bottom"><Button variant="ghost" size="sm" isIconOnly icon="chevron-right" aria-label="Next month" onClick={() => step(1)} /></Tooltip>
             <Button variant="ghost" size="sm" onClick={() => { const n = new Date(); setMonth(new Date(n.getFullYear(), n.getMonth(), 1)); }}>Today</Button>
           </div>
         ) : null}
@@ -67,7 +67,7 @@ export function Calendar() {
             const posts = byDay.get(key(d)) ?? [];
             return (
               <div key={d.toISOString()} role="gridcell" onClick={() => posts[0] && pick(posts[0])}>
-                <CalendarCell day={d.getDate()} outside={d.getMonth() !== month.getMonth()} today={key(d) === todayKey} selected={posts.some((p) => p.id === sel.selectedId)}
+                <CalendarCell day={d.getDate()} isOutside={d.getMonth() !== month.getMonth()} isToday={key(d) === todayKey} isSelected={posts.some((p) => p.id === sel.selectedId)}
                   events={posts.map((p) => ({ title: p.title ?? p.author, category: p.category, time: clockTime(p.deadline!) }))} />
               </div>
             );
@@ -82,7 +82,7 @@ export function Calendar() {
                 const d = until(p.deadline);
                 return <AgendaRow key={p.id} date={new Date(p.deadline!).toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' })} time={clockTime(p.deadline!)}
                   title={p.title ?? p.summary} category={p.category} source={p.source} location={p.location} daysLeft={d?.daysLeft} hoursLeft={d?.hoursLeft} verb={p.deadlineVerb}
-                  selected={sel.selectedId === p.id} onSelect={() => pick(p)} />;
+                  isSelected={sel.selectedId === p.id} onSelect={() => pick(p)} />;
               })}
             </section>
           ))}

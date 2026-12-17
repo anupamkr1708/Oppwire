@@ -5,7 +5,7 @@ import { installChrome, loadHtml } from './helpers.js';
 test('popup builds and renders the auto-scroll rows, including last-run results', async () => {
   const data = installChrome();
   data.autorun = { state: 'done', results: { x: { status: 'done', collected: 3 } } };
-  chrome.runtime = { sendMessage: async () => ({}) };
+  chrome.runtime = { sendMessage: async () => ({/* empty */}) };
   const { window } = loadHtml('../popup/popup.html', 'chrome-extension://test/popup/popup.html');
   globalThis.document = window.document;
   globalThis.matchMedia = () => ({ matches: false });

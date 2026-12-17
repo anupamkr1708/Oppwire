@@ -17,7 +17,7 @@ const RANGE: Record<string, number> = { day: DAY, week: 7 * DAY, month: 30 * DAY
 
 type View = 'list' | 'table';
 
-export function Feed({ savedOnly }: { savedOnly?: boolean }) {
+export function Feed({ isSavedOnly: savedOnly }: { isSavedOnly?: boolean }) {
   const key = savedOnly ? 'saved' : 'feed';
   const { all } = useVisiblePosts();
   const { flags, postsLoading } = useStore();
@@ -62,12 +62,12 @@ export function Feed({ savedOnly }: { savedOnly?: boolean }) {
       </div>
       <div className="filters" role="search">
         <TextField aria-label="Search posts" placeholder="Search posts and authors" value={q} onChange={(e) => setQ(e.target.value)} />
-        <Select label="Source" icon="globe" multiple selected={src} onChange={setSrc} options={SOURCES.map((s) => ({ value: s, label: NAMES[s], leading: <SourceGlyph source={s} /> }))} />
-        <Select label="Category" icon="tag" multiple selected={cat} onChange={setCat} options={CATEGORIES.map((c) => ({ value: c, label: c[0].toUpperCase() + c.slice(1) }))} />
+        <Select label="Source" icon="globe" isMultiple selected={src} onChange={setSrc} options={SOURCES.map((s) => ({ value: s, label: NAMES[s], leading: <SourceGlyph source={s} /> }))} />
+        <Select label="Category" icon="tag" isMultiple selected={cat} onChange={setCat} options={CATEGORIES.map((c) => ({ value: c, label: c[0].toUpperCase() + c.slice(1) }))} />
         <Select label="Priority" icon="trending-up" selected={prio} onChange={setPrio} options={[2, 3, 4, 5].map((n) => ({ value: String(n), label: `P${n} and above` }))} />
         <Select label="Date" icon="calendar" selected={date} onChange={setDate} options={DATES} />
-        <FilterChip icon="clock" pressed={hasDeadline} onChange={setHasDeadline}>Has deadline</FilterChip>
-        {savedOnly ? null : <FilterChip icon="bookmark" pressed={saved} onChange={setSaved}>Saved</FilterChip>}
+        <FilterChip icon="clock" isPressed={hasDeadline} onChange={setHasDeadline}>Has deadline</FilterChip>
+        {savedOnly ? null : <FilterChip icon="bookmark" isPressed={saved} onChange={setSaved}>Saved</FilterChip>}
         {filtered ? <Button variant="ghost" size="sm" onClick={clear}>Clear</Button> : null}
       </div>
       {postsLoading ? (skeleton ? <Skeleton kind={view === 'table' ? 'row' : 'card'} count={view === 'table' ? 6 : 3} /> : null)
@@ -76,7 +76,7 @@ export function Feed({ savedOnly }: { savedOnly?: boolean }) {
             action={filtered ? <Button onClick={clear}>Clear filters</Button> : undefined}>
             {filtered ? 'Try a wider date range or fewer filters.' : savedOnly ? 'Press s on a post to keep it here.' : 'Posts appear here after the extension scans a feed.'}
           </EmptyState>
-        ) : view === 'table' ? <PostTable posts={posts} /> : <PostCards posts={posts} compact />}
+        ) : view === 'table' ? <PostTable posts={posts} /> : <PostCards posts={posts} isCompact />}
     </div>
   );
 }

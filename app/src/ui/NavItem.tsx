@@ -2,7 +2,7 @@ import { cx } from './cx';
 import { Icon } from './Icon';
 import type { NavItemProps } from './types';
 
-export function NavItem({ icon, label, count, active, dot, collapsed, onClick }: NavItemProps) {
+export function NavItem({ icon, label, count, isActive: active, hasDot: dot, isCollapsed: collapsed, onClick }: NavItemProps) {
   return (
     <button
       type="button"

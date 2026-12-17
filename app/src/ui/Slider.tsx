@@ -2,7 +2,7 @@ import { useId } from 'react';
 import { useControlled } from './cx';
 import type { SliderProps } from './types';
 
-export function Slider({ label, min = 0, max = 100, step, value, defaultValue, onChange, format, hint, disabled }: SliderProps) {
+export function Slider({ label, min = 0, max = 100, step, value, defaultValue, onChange, format, hint, isDisabled: disabled }: SliderProps) {
   const id = useId();
   const [v, set] = useControlled(value, defaultValue ?? min);
   const pct = ((v - min) / (max - min)) * 100;

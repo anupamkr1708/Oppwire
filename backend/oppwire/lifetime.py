@@ -1,12 +1,15 @@
 """Claiming the port, and leaving when the app that started us goes away."""
 from __future__ import annotations
 
+import logging
 import os
 import socket
 import time
 from collections.abc import Callable
 
 from .config import HOST
+
+log = logging.getLogger("oppwire.lifetime")
 
 
 def bind(port: int) -> socket.socket:
@@ -40,7 +43,7 @@ def watch(stream, stop: Callable[[], None], hard_exit: Callable[[], None], grace
         while stream.read(1024):
             pass
     except (OSError, ValueError):
-        pass
+        log.info("app pipe closed with an error, shutting down", exc_info=True)
     stop()
     time.sleep(grace)
     hard_exit()

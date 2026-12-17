@@ -3,7 +3,7 @@ import { cx, useControlled } from './cx';
 import { Icon } from './Icon';
 import type { SelectProps } from './types';
 
-export function Select({ label, options, multiple, selected, defaultSelected, onChange, valueLabel, icon, defaultOpen }: SelectProps) {
+export function Select({ label, options, isMultiple: multiple, selected, defaultSelected, onChange, valueLabel, icon, isDefaultOpen: defaultOpen }: SelectProps) {
   const [open, setOpen] = useState(!!defaultOpen);
   const [sel, setSel] = useControlled<string[]>(selected, defaultSelected ?? []);
   const root = useRef<HTMLDivElement>(null);

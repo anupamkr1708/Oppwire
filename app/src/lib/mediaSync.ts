@@ -5,7 +5,7 @@ export function mediaSync(get: () => Promise<MediaView>, put: (s: MediaSettings)
   let tail: Promise<unknown> = Promise.resolve();
   const queue = (job: () => Promise<MediaView>) => {
     const run = tail.then(job);
-    tail = run.catch(() => {});
+    tail = run.catch(() => {/* empty */});
     return run;
   };
   return {

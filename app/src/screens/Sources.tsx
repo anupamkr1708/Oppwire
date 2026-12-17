@@ -20,7 +20,7 @@ export function Sources() {
         <h2 className="overline">Sources</h2>
         <div className="panel">
           {sources.map((s) => (
-            <SourceRow key={s.source} {...s} enabled={s.enabled} onToggle={(on) => setSourceEnabled(s.source, on)}
+            <SourceRow key={s.source} {...s} isEnabled={s.enabled} onToggle={(on) => setSourceEnabled(s.source, on)}
               healthLabel={s.health === 'broken' ? 'Extractor broken' : s.healthLabel} />
           ))}
         </div>
@@ -32,7 +32,7 @@ export function Sources() {
         {devices.length ? (
           <div className="panel">
             {devices.map((d) => (
-              <BrowserRow key={d.id} name={d.name} meta={d.meta} online={d.online} lastSeen={d.lastSeen} current={d.current}
+              <BrowserRow key={d.id} name={d.name} meta={d.meta} isOnline={d.online} lastSeen={d.lastSeen} isCurrent={d.current}
                 onRevoke={() => { removeDevice(d.id).then(() => toast({ title: 'Browser unpaired', body: d.name })).catch((e: Error) => toast({ title: 'Could not unpair', body: e.message, tone: 'error' })); }} />
             ))}
           </div>

@@ -15,7 +15,7 @@ export const seenKey = (p) => `${p.source}:${p.native_id}:${p.extractor_version}
 // A player can load after the post was first scanned: finding it then has to get the post through once more.
 const videoKey = (p) => (p.media?.some((m) => m.type === 'video') ? `${seenKey(p)}:video` : null);
 
-export async function enqueue(posts, { now = Date.now, seenCap = SEEN_CAP, queueCap = QUEUE_CAP } = {}) {
+export async function enqueue(posts, { now = Date.now, seenCap = SEEN_CAP, queueCap = QUEUE_CAP } = {/* empty */}) {
   return withDb(async (db) => {
     const tx = db.transaction(['queue', 'seen'], 'readwrite');
     const queue = tx.objectStore('queue');
@@ -82,7 +82,7 @@ async function withLock(fn) {
  * Sends queued posts. Safe to call from alarm, enqueue threshold and the popup at once (Web Lock).
  * `force` skips the backoff window (used by the "flush now" button).
  */
-export async function flush({ fetchImpl = globalThis.fetch.bind(globalThis), now = Date.now, force = false } = {}) {
+export async function flush({ fetchImpl = globalThis.fetch.bind(globalThis), now = Date.now, force = false } = {/* empty */}) {
   return withLock(async () => {
     const token = await getToken();
     if (!token) return { sent: 0, reason: 'unpaired' };

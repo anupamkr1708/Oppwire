@@ -196,7 +196,7 @@ async def test_caption_image_and_video_text_all_reach_the_provider(ctx):
     pid = await ctx.add(text="c" * 9000)
     with ctx.app.state.session_factory() as s:
         p = s.get(Post, pid)
-        p.media_text, p.video_text = "i" * 1999 + "E", "START" + "v" * 8000
+        p.media_text, p.video_text = f'{"i" * 1999}E', f'START{"v" * 8000}'
         s.commit()
     with ctx.app.state.session_factory() as s:
         text = _view(s.get(Post, pid)).text

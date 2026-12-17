@@ -84,7 +84,7 @@ async function maybeAutoScroll() {
       trace('auto-scroll finished', { reason, collected });
       autoActive = false;
       scroller = null;
-      chrome.runtime.sendMessage({ type: 'auto-done', reason, collected }).catch(() => {});
+      chrome.runtime.sendMessage({ type: 'auto-done', reason, collected }).catch(() => {/* empty */});
       sync();
     },
   });

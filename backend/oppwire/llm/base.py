@@ -7,11 +7,13 @@ import re
 from datetime import datetime
 from functools import cache
 from pathlib import Path
-from typing import Any, Protocol
+from typing import Protocol
 
 from pydantic import BaseModel, Field, ValidationError
 
 from ..schemas import ClassificationOut
+
+type JSON = dict[str, JSON] | list[JSON] | str | int | float | bool | None
 
 PROMPT_PATH = Path(__file__).resolve().parents[2] / "prompts" / "classify.md"
 MAX_POST_CHARS = 4000
@@ -98,7 +100,7 @@ class LLMProvider(Protocol):
 
 # ---- schema & prompt -------------------------------------------------------------------------
 
-def _inline(node: Any, defs: dict) -> Any:
+def _inline(node: JSON, defs: dict) -> JSON:
     if isinstance(node, dict):
         if "$ref" in node:
             return _inline(copy.deepcopy(defs[node["$ref"].rsplit("/", 1)[-1]]), defs)
@@ -144,7 +146,7 @@ def user_payload(posts: list[PostView], prefs: UserPrefs) -> str:
 _FENCE = re.compile(r"^\s*```(?:json)?\s*(.*?)\s*```\s*$", re.S)
 
 
-def _items(data: Any) -> list:
+def _items(data: object) -> list:
     if isinstance(data, dict) and isinstance(data.get("results"), list):
         return data["results"]
     if isinstance(data, list):
@@ -152,17 +154,17 @@ def _items(data: Any) -> list:
     raise SchemaError("expected an object with a 'results' array")
 
 
-def parse_json(text: str) -> Any:
-    text = text.strip()
-    if m := _FENCE.match(text):
-        text = m.group(1)
+def parse_json(text: str) -> JSON:
+    body = text.strip()
+    if m := _FENCE.match(body):
+        body = m.group(1)
     try:
-        return json.loads(text)
+        return json.loads(body)
     except json.JSONDecodeError as e:
         raise SchemaError(f"output is not valid JSON ({e.msg})") from None
 
 
-def validate_results(data: Any, posts: list[PostView]) -> list[ClassificationOut]:
+def validate_results(data: object, posts: list[PostView]) -> list[ClassificationOut]:
     """Strict: every item must match the schema and refer to a post in this batch."""
     known = {p.id for p in posts}
     try:
@@ -178,7 +180,7 @@ def validate_results(data: Any, posts: list[PostView]) -> list[ClassificationOut
     return results
 
 
-def salvage_results(data: Any, posts: list[PostView]) -> list[ClassificationOut]:
+def salvage_results(data: object, posts: list[PostView]) -> list[ClassificationOut]:
     """Lenient last resort: keep each individually valid, known, first-seen item."""
     known, seen, out = {p.id for p in posts}, set(), []
     try:

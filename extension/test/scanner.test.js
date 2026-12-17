@@ -20,7 +20,7 @@ const extractor = {
   parse(node) { return node.dataset.bad ? null : { source: 'x', native_id: node.dataset.id ?? node.id, extractor_version: '1' }; },
 };
 const add = (id, attrs = '') => { doc.body.insertAdjacentHTML('beforeend', `<article id="${id}" ${attrs}></article>`); return doc.getElementById(id); };
-const make = (o = {}) => createScanner({ extractor, getRoot: () => doc.body, send: (p) => sent.push(...p), MO: FakeMO, later, ...o });
+const make = (o = {/* empty */}) => createScanner({ extractor, getRoot: () => doc.body, send: (p) => sent.push(...p), MO: FakeMO, later, ...o });
 
 beforeEach(() => { doc = new JSDOM('<body></body>').window.document; timers = []; sent = []; });
 

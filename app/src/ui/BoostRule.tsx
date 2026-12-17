@@ -4,7 +4,7 @@ import { Icon } from './Icon';
 import { Switch } from './Switch';
 import type { BoostRuleProps } from './types';
 
-export function BoostRule({ condition, boost = 0, matches, disabled, onToggle, onDelete }: BoostRuleProps) {
+export function BoostRule({ condition, boost = 0, matches, isDisabled: disabled, onToggle, onDelete }: BoostRuleProps) {
   return (
     <div className={cx('ow-rule', disabled && 'is-off')}>
       <span className="ow-rule__if">If</span>
@@ -14,8 +14,8 @@ export function BoostRule({ condition, boost = 0, matches, disabled, onToggle, o
       <span className="ow-rule__unit">priority</span>
       <span className="ow-card__spacer" />
       {matches != null ? <span className="ow-rule__hits">{`${matches} this week`}</span> : null}
-      <Switch checked={!disabled} onChange={onToggle} />
-      <Button variant="ghost" size="sm" iconOnly icon="trash-2" aria-label="Delete rule" title="Delete rule" onClick={onDelete} />
+      <Switch isChecked={!disabled} onChange={onToggle} />
+      <Button variant="ghost" size="sm" isIconOnly icon="trash-2" aria-label="Delete rule" title="Delete rule" onClick={onDelete} />
     </div>
   );
 }

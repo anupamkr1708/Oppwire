@@ -7,7 +7,7 @@ export function Stepper({ steps, current = 0 }: StepperProps) {
       {steps.map((s, i) => {
         const state = i < current ? 'done' : i === current ? 'current' : 'todo';
         return (
-          <li key={i} className={`ow-step ow-step--${state}`} aria-current={state === 'current' ? 'step' : undefined}>
+          <li key={s} className={`ow-step ow-step--${state}`} aria-current={state === 'current' ? 'step' : undefined}>
             <span className="ow-step__mark">{state === 'done' ? <Icon name="check" size={12} strokeWidth={2.5} /> : i + 1}</span>
             <span className="ow-step__label">{s}</span>
             {i < steps.length - 1 ? <span className="ow-step__line" aria-hidden="true" /> : null}

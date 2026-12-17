@@ -37,7 +37,7 @@ export function Preferences() {
         {rules.length ? (
           <div className="panel">
             {rules.map((r) => (
-              <BoostRule key={r.id} condition={r.condition} boost={r.boost} matches={mode === 'live' ? week.filter((p) => matchesRule(p, r.condition)).length : r.matches} disabled={r.disabled}
+              <BoostRule key={r.id} condition={r.condition} boost={r.boost} matches={mode === 'live' ? week.filter((p) => matchesRule(p, r.condition)).length : r.matches} isDisabled={r.disabled}
                 onToggle={(on) => setRules(rules.map((x) => (x.id === r.id ? { ...x, disabled: !on } : x)))} onDelete={() => setRules(rules.filter((x) => x.id !== r.id))} />
             ))}
           </div>

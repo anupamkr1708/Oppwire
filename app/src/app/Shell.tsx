@@ -92,7 +92,7 @@ export function Shell() {
   if (route === 'onboarding') return <><div className="app"><div className="titlebar" data-tauri-drag-region /><div className="main"><div className="column"><div className="content"><Onboarding onDone={() => { setSetting('onboarded', true); setRoute('today'); }} /></div></div></div></div><Toasts /></>;
 
   const needs = open.filter((p) => p.deadline && p.priority >= 3).length;
-  const screen = { today: <Today go={go} />, feed: <Feed />, calendar: <Calendar />, saved: <Feed savedOnly />, sources: <Sources />, ai: <AiSettings />, prefs: <Preferences />, onboarding: null }[route];
+  const screen = { today: <Today go={go} />, feed: <Feed />, calendar: <Calendar />, saved: <Feed isSavedOnly />, sources: <Sources />, ai: <AiSettings />, prefs: <Preferences />, onboarding: null }[route];
   const panel = selected && sel.detailOpen;
 
   return (
@@ -103,10 +103,10 @@ export function Shell() {
       <div className="shell">
         <nav className={`sidebar${collapsed ? ' sidebar--collapsed' : ''}`} aria-label="Main">
           <div className="sidebar__logo"><img src={collapsed ? symbol : theme === 'dark' ? logoDark : logoLight} alt="Oppwire" /></div>
-          {NAV.map((n) => <NavItem key={n.route} icon={n.icon} label={n.label} collapsed={collapsed} active={route === n.route}
+          {NAV.map((n) => <NavItem key={n.route} icon={n.icon} label={n.label} isCollapsed={collapsed} isActive={route === n.route}
             count={n.route === 'today' && needs ? needs : n.route === 'saved' ? Object.values(store.flags).filter((f) => f.saved).length || undefined : undefined} onClick={() => go(n.route)} />)}
           <div className="sidebar__gap" />
-          {NAV_LOWER.map((n) => <NavItem key={n.route} icon={n.icon} label={n.label} collapsed={collapsed} active={route === n.route} onClick={() => go(n.route)} />)}
+          {NAV_LOWER.map((n) => <NavItem key={n.route} icon={n.icon} label={n.label} isCollapsed={collapsed} isActive={route === n.route} onClick={() => go(n.route)} />)}
         </nav>
         <main className="main">
           <div className="column">
@@ -124,7 +124,7 @@ export function Shell() {
           </div>
           {panel ? (
             <div className={`detail-slot${wide ? '' : ' detail-slot--overlay'}`}>
-              <DetailPanel key={selected.id} post={detailPost(selected, store.flags[selected.id])} overlay={!wide} onClose={sel.closeDetail}
+              <DetailPanel key={selected.id} post={detailPost(selected, store.flags[selected.id])} isOverlay={!wide} onClose={sel.closeDetail}
                 onOpen={() => void openOriginal(selected.url)} onSave={() => act.save(selected)} onDone={() => act.done(selected)} onDismiss={() => act.dismiss(selected)}
                 onCorrect={(category) => { store.correct(selected.id, category); store.toast({ title: 'Category updated', tone: 'ok' }); }}
                 onReclassify={() => { (store.mode === 'live' ? backend.reclassifyPost(selected.id) : Promise.resolve()).then(() => store.toast({ title: 'Reclassify queued', body: 'This post will be ranked again on the next batch.' })).catch((e: Error) => store.toast({ title: 'Could not reclassify', body: e.message, tone: 'error' })); }} />

@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
 # Freezes the Python backend into src-tauri/binaries/oppwire-backend-<target-triple> (the name Tauri expects).
 set -euo pipefail
-cd "$(dirname "$0")/../.."
+cd "$(dirname "$0")/../.." || exit 1
 triple="$(rustc -vV | sed -n 's/^host: //p')"
 ext=""; case "$triple" in *windows*) ext=".exe";; esac
-cd backend  # PyInstaller resolves relative --add-data against --specpath, so the paths below are absolute
+cd backend || exit 1  # PyInstaller resolves relative --add-data against --specpath, so the paths below are absolute
 work="$(mktemp -d)"; root="$PWD"
 if command -v cygpath >/dev/null; then work="$(cygpath -m "$work")"; root="$(cygpath -m "$root")"; fi  # Git Bash on Windows
 # macOS: the libraries packed inside the binary must carry the same signature as the app.

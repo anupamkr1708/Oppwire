@@ -59,7 +59,7 @@ export function Onboarding({ onDone }: { onDone: () => void }) {
           <div className="stack">
             <h1 className="title-lg">Choose an AI provider</h1>
             <div className="providers" role="radiogroup" aria-label="AI provider">
-              {PROVIDERS.map((p) => <ProviderCard key={p.id} name={p.name} description={p.description} icon={p.icon} selected={provider === p.id} onSelect={() => setProvider(p.id)} />)}
+              {PROVIDERS.map((p) => <ProviderCard key={p.id} name={p.name} description={p.description} icon={p.icon} isSelected={provider === p.id} onSelect={() => setProvider(p.id)} />)}
             </div>
             {cloud ? <Banner tone="info" icon="info">With cloud providers, post text is sent to that provider.</Banner> : null}
             <p className="body-sm screen__sub">You can add a key and tune this later in AI Settings.</p>

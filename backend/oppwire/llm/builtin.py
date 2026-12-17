@@ -2,11 +2,14 @@
 or what looks important (see worker gating)."""
 from __future__ import annotations
 
+import logging
 import re
 from datetime import UTC, datetime
 
 from ..schemas import ClassificationOut
 from .base import PostView, UserPrefs
+
+log = logging.getLogger("oppwire.llm.builtin")
 
 _RX = {
     "opportunity": r"\b(hiring|we.re hiring|job opening|open role|apply (now|by|today)|internship|scholarship|fellowship|grant|bounty|"
@@ -57,7 +60,7 @@ def classify_builtin(post: PostView, prefs: UserPrefs, learned: tuple[str, float
         try:
             deadline = datetime.fromisoformat(m.group(1)).replace(tzinfo=UTC)
         except ValueError:
-            pass
+            log.debug("ignoring unparseable date %r in post %s", m.group(1), post.id)  # no deadline, the LLM may still find one
     tags = [i.lower() for i in prefs.interests if i.strip() and i.lower() in text][:5]
     summary = re.sub(r"\s+", " ", post.text).strip()[:200]
     return ClassificationOut(id=post.id, summary=summary, category=category, priority=min(priority, 5),

@@ -12,7 +12,7 @@ export function Toast({ tone = 'neutral', title, icon, action, onClose, children
         {children ? <div className="ow-toast__body">{children}</div> : null}
       </div>
       {action ?? null}
-      {onClose !== undefined ? <Button variant="ghost" size="sm" iconOnly icon="x" aria-label="Close" onClick={onClose ?? undefined} /> : null}
+      {onClose !== undefined ? <Button variant="ghost" size="sm" isIconOnly icon="x" aria-label="Close" onClick={onClose ?? undefined} /> : null}
     </div>
   );
 }

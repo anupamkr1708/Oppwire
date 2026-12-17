@@ -196,7 +196,7 @@ async def test_openai_gives_up_after_one_repair():
 
 @respx.mock
 async def test_openai_accepts_fenced_json_and_bare_arrays():
-    respx.post(f"{O}/chat/completions").mock(return_value=o_msg("```json\n" + json.dumps(good(["p0"])) + "\n```"))
+    respx.post(f"{O}/chat/completions").mock(return_value=o_msg(f"```json\n{json.dumps(good(['p0']))}\n```"))
     assert len(await make_o().classify_batch(views(1), PREFS)) == 1
     respx.post(f"{O}/chat/completions").mock(return_value=o_msg(json.dumps(good(["p0"])["results"])))
     assert len(await make_o().classify_batch(views(1), PREFS)) == 1

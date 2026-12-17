@@ -41,7 +41,7 @@ export function createOverlay({
   toggle.setAttribute('aria-label', 'Collapse panel');
   head.append(title, toggle);
   const body = el(doc, 'div', 'body');
-  const rows = {};
+  const rows = {/* empty */};
   for (const k of ['platform', 'pairing', 'auto', 'counts']) { const r = el(doc, 'div', 'row'); const v = el(doc, 'span'); r.append(el(doc, 'span', '', k === 'counts' ? 'posts' : k === 'auto' ? 'auto-scroll' : k), v); rows[k] = v; body.append(r); }
   const bar = el(doc, 'div', 'bar'); const fill = el(doc, 'i'); bar.append(fill);
   const log = el(doc, 'ul', 'log');
@@ -124,7 +124,7 @@ export function createOverlay({
       if (!t) { t = { state, reason: null, shownAt: 0, box: null, pending: null }; tracked.set(node, t); io.observe(node); }
       if (state === 'parsing') { t.state = 'parsing'; t.shownAt = now(); schedule(); return; }
       const wait = t.state === 'parsing' ? DWELL_MS - (now() - t.shownAt) : 0;
-      if (wait > 0) { const token = (t.pending = {}); later(() => { if (t.pending === token && !destroyed) apply(node, state, info); }, wait); } else apply(node, state, info);
+      if (wait > 0) { const token = (t.pending = {/* empty */}); later(() => { if (t.pending === token && !destroyed) apply(node, state, info); }, wait); } else apply(node, state, info);
     },
     destroy() {
       destroyed = true;

@@ -50,7 +50,7 @@ export function AiSettings() {
   useEffect(() => {
     if (mode !== 'live') return;
     backend.getLlm().then((v) => { setView(v); setDraft(v.settings); }).catch((e: Error) => setError(e.message));
-    backend.getLearning().then(setLearning).catch(() => {}); // the section is left out
+    backend.getLearning().then(setLearning).catch(() => {/* empty */}); // the section is left out
   }, [mode]);
 
   if (error) return <div className="screen"><Banner tone="error" title="Could not load AI settings.">{error}</Banner></div>;
@@ -122,7 +122,7 @@ export function AiSettings() {
         <h2 className="overline">Provider</h2>
         <div className="providers" role="radiogroup" aria-label="AI provider">
           {PROVIDERS.map((p) => (
-            <ProviderCard key={p.id} name={p.name} description={p.description} icon={p.icon} selected={draft.provider === p.id} onSelect={() => choose(p.id)}
+            <ProviderCard key={p.id} name={p.name} description={p.description} icon={p.icon} isSelected={draft.provider === p.id} onSelect={() => choose(p.id)}
               meta={saved === p.id ? 'In use' : undefined} status={saved === p.id && p.id !== 'off' ? (view.worker.last_error ? 'broken' : 'ok') : undefined} statusLabel={saved === p.id && view.worker.last_error ? 'Error' : undefined} />
           ))}
         </div>
@@ -134,12 +134,12 @@ export function AiSettings() {
           <h2 className="overline">{provider.name}</h2>
           <div className="panel panel--pad form">
             <div className="form__grid">
-              <TextField label="Model" mono value={draft.model} placeholder={provider.defaultModel || 'Model name'} onChange={(e) => set('model', e.target.value)} />
-              {!['claude_cli', 'gemini', 'openrouter'].includes(provider.id) ? <TextField label="Base URL" mono value={draft.base_url} placeholder={provider.defaultBaseUrl || 'https://'} onChange={(e) => set('base_url', e.target.value)} /> : null}
+              <TextField label="Model" isMono value={draft.model} placeholder={provider.defaultModel || 'Model name'} onChange={(e) => set('model', e.target.value)} />
+              {!['claude_cli', 'gemini', 'openrouter'].includes(provider.id) ? <TextField label="Base URL" isMono value={draft.base_url} placeholder={provider.defaultBaseUrl || 'https://'} onChange={(e) => set('base_url', e.target.value)} /> : null}
             </div>
             {provider.keyed ? (
               <form className="stack--md stack" onSubmit={(e) => { e.preventDefault(); void saveKey(e.currentTarget); }}>
-                <TextField label="API key" masked name="api_key" autoComplete="off" placeholder={hasKey ? 'Key stored. Paste a new one to replace it.' : 'Paste your key'} hint="Stored in OS keychain"
+                <TextField label="API key" isMasked name="api_key" autoComplete="off" placeholder={hasKey ? 'Key stored. Paste a new one to replace it.' : 'Paste your key'} hint="Stored in OS keychain"
                   trailing={hasKey ? <StatusPill status="ok">Stored</StatusPill> : undefined} />
                 <div className="rowflex"><Button type="submit" size="sm">Store key</Button>{hasKey ? <Button variant="ghost" size="sm" onClick={() => void removeKey()}>Remove key</Button> : null}</div>
               </form>
@@ -161,7 +161,7 @@ export function AiSettings() {
       {result ? <Banner tone={result.tone} title={`${result.title}.`}>{result.body}</Banner> : null}
 
       {/* Keyed by the saved provider: what can read images changes with it. */}
-      <MediaSettings key={saved} cloud={!!PROVIDERS.find((p) => p.id === saved)?.cloud} />
+      <MediaSettings key={saved} isCloud={!!PROVIDERS.find((p) => p.id === saved)?.cloud} />
     </div>
   );
 }

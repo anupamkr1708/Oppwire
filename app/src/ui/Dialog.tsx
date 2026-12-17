@@ -5,7 +5,7 @@ import type { DialogProps } from './types';
 
 const FOCUSABLE = 'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])';
 
-export function Dialog({ title, description, children, footer, size, onClose, contained }: DialogProps) {
+export function Dialog({ title, description, children, footer, size, onClose, isContained: contained }: DialogProps) {
   const box = useRef<HTMLDivElement>(null);
   const close = useRef(onClose);
   close.current = onClose;
@@ -34,7 +34,7 @@ export function Dialog({ title, description, children, footer, size, onClose, co
       <div ref={box} className={cx('ow-dialog', size === 'sm' && 'ow-dialog--sm')} role="dialog" aria-modal="true" aria-label={title}>
         <div className="ow-dialog__head">
           <div><div className="ow-dialog__title">{title}</div>{description ? <div className="ow-dialog__desc">{description}</div> : null}</div>
-          <Button variant="ghost" size="sm" iconOnly icon="x" aria-label="Close (esc)" onClick={onClose} />
+          <Button variant="ghost" size="sm" isIconOnly icon="x" aria-label="Close (esc)" onClick={onClose} />
         </div>
         <div className="ow-dialog__body">{children}</div>
         {footer ? <div className="ow-dialog__foot">{footer}</div> : null}

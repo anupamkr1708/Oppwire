@@ -45,5 +45,5 @@ def test_iso_deadline_extracted():
 
 
 def test_output_satisfies_the_shared_contract():
-    r = c("x" * 5000 + " hiring")
+    r = c(f'{"x" * 5000} hiring')
     assert len(r.summary) <= 500 and 0 <= r.confidence <= 1 and 1 <= r.priority <= 5

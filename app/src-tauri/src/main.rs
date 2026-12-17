@@ -127,7 +127,7 @@ fn spawn_backend(port: u16, phase: Arc<Mutex<Phase>>, child_slot: Arc<Mutex<Opti
             }
         }
         // Keep draining so the child never blocks on a full stdout pipe.
-        for _ in reader.lines() {}
+        for _ in reader.lines() {/* empty */}
     });
 }
 

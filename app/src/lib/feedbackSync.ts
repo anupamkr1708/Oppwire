@@ -49,7 +49,7 @@ export function feedbackSync(box: { load(): Outbox; save(o: Outbox): void }, sen
     /** One at a time. True when something was sent. */
     flush(): Promise<boolean> {
       const run = tail.then(drain);
-      tail = run.catch(() => {});
+      tail = run.catch(() => {/* empty */});
       return run;
     },
   };

@@ -3,7 +3,7 @@ import { cx } from './cx';
 import { Icon } from './Icon';
 import type { TextFieldProps } from './types';
 
-export function TextField({ label, hint, error, masked, mono, id: givenId, className, trailing, type: givenType, ...rest }: TextFieldProps) {
+export function TextField({ label, hint, error, isMasked: masked, isMono: mono, id: givenId, className, trailing, type: givenType, ...rest }: TextFieldProps) {
   const auto = useId();
   const id = givenId ?? auto;
   const [shown, setShown] = useState(false);

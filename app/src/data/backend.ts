@@ -32,11 +32,11 @@ export async function health(): Promise<boolean> {
   }
 }
 
-async function api<T>(path: string, init: { method?: string; body?: unknown } = {}): Promise<T> {
+async function api<T>(path: string, init: { method?: string; body?: unknown } = {/* empty */}): Promise<T> {
   if (!conn) throw new Error('Backend is not connected');
   const r = await fetch(conn.base + path, {
     method: init.method ?? 'GET',
-    headers: { Authorization: `Bearer ${conn.token}`, ...(init.body !== undefined ? { 'Content-Type': 'application/json' } : {}) },
+    headers: { Authorization: `Bearer ${conn.token}`, ...(init.body !== undefined ? { 'Content-Type': 'application/json' } : {/* empty */}) },
     body: init.body !== undefined ? JSON.stringify(init.body) : undefined,
   });
   if (!r.ok) {

@@ -44,7 +44,8 @@ def _dec(cursor: str) -> tuple[datetime, str]:
 
 
 def _like(q: str) -> str:
-    return "%" + q.replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_") + "%"
+    escaped = q.replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_")
+    return f"%{escaped}%"
 
 
 def _cls_dict(c: Classification | None) -> dict | None:

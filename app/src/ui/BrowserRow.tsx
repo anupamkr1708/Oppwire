@@ -5,7 +5,7 @@ import { Icon } from './Icon';
 import { StatusPill } from './StatusPill';
 import type { BrowserRowProps } from './types';
 
-export function BrowserRow({ name, meta, online, lastSeen, current, icon, onRevoke, defaultConfirming }: BrowserRowProps) {
+export function BrowserRow({ name, meta, isOnline: online, lastSeen, isCurrent: current, icon, onRevoke, isDefaultConfirming: defaultConfirming }: BrowserRowProps) {
   const [confirm, setConfirm] = useState(!!defaultConfirming);
   return (
     <div className={cx('ow-brow', current && 'is-current')}>

@@ -15,7 +15,7 @@ const MOCK: MediaView = {
 };
 
 /** Changes save as they are made. `cloud` is whether the provider in use runs off this machine. */
-export function MediaSettings({ cloud }: { cloud: boolean }) {
+export function MediaSettings({ isCloud: cloud }: { isCloud: boolean }) {
   const { mode, toast } = useStore();
   const [view, setView] = useState<MediaView | null>(mode === 'live' ? null : MOCK);
   const [error, setError] = useState<string | null>(null);
@@ -44,7 +44,7 @@ export function MediaSettings({ cloud }: { cloud: boolean }) {
     <section className="section" aria-label="Media reading">
       <h2 className="overline">Media reading</h2>
       <div className="panel panel--pad form">
-        <Switch label="Read text in images" checked={settings.images} onChange={(images) => set({ images })} />
+        <Switch label="Read text in images" isChecked={settings.images} onChange={(images) => set({ images })} />
         {settings.images ? (
           <>
             <RadioGroup label="Image reader" value={settings.reader} onChange={(v) => set({ reader: v as MediaReader })} options={[
@@ -65,8 +65,8 @@ export function MediaSettings({ cloud }: { cloud: boolean }) {
             {view.last_error ? <Banner tone="warn" title="Last image problem.">{view.last_error}</Banner> : null}
           </>
         ) : null}
-        <Switch label="Read YouTube captions" checked={settings.captions} onChange={(captions) => set({ captions })} />
-        <Switch label="Transcribe speech in videos" checked={settings.speech} onChange={(speech) => set({ speech })} />
+        <Switch label="Read YouTube captions" isChecked={settings.captions} onChange={(captions) => set({ captions })} />
+        <Switch label="Transcribe speech in videos" isChecked={settings.speech} onChange={(speech) => set({ speech })} />
         {settings.speech ? <p className="body-sm screen__sub">Runs on this machine and can be slow. The speech model is downloaded the first time.</p> : null}
         {settings.captions || settings.speech ? (
           <>

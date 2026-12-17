@@ -28,7 +28,7 @@ async function openNext(run) {
     run.state = 'done'; run.current = null; run.finishedAt = Date.now();
     await setRun(run);
     await chrome.alarms.clear(TIMEOUT_ALARM);
-    if (run.windowId != null) await chrome.windows.remove(run.windowId).catch(() => {});
+    if (run.windowId != null) await chrome.windows.remove(run.windowId).catch(() => {/* empty */});
     return;
   }
   const { auto } = await getSettings();
@@ -56,7 +56,7 @@ async function endCurrent(run, reason) {
   run.results[cur.site] = { collected: cur.collected, status: reason === 'target reached' ? 'done' : 'stopped', reason };
   run.current = null;
   await openNext(run);
-  if (run.state !== 'done') chrome.tabs.remove(cur.tabId).catch(() => {}); // after the next tab exists, so the window never empties mid-run; a finished run already closed it
+  if (run.state !== 'done') chrome.tabs.remove(cur.tabId).catch(() => {/* empty */}); // after the next tab exists, so the window never empties mid-run; a finished run already closed it
 }
 
 export const startRun = () => locked(async () => {
@@ -64,7 +64,7 @@ export const startRun = () => locked(async () => {
   const queue = SITES.filter((s) => auto.sites[s].enabled);
   if (!auto.enabled || !queue.length) return { ok: false, error: 'Turn on Auto-Scroll and at least one platform first.' };
   if ((await getRun())?.state === 'running') return { ok: false, error: 'A run is already in progress.' };
-  const run = { state: 'running', startedAt: Date.now(), windowId: null, queue, current: null, results: {} };
+  const run = { state: 'running', startedAt: Date.now(), windowId: null, queue, current: null, results: {/* empty */} };
   await openNext(run);
   return { ok: true };
 });
@@ -72,7 +72,7 @@ export const startRun = () => locked(async () => {
 export const stopRun = (reason = 'stopped by user') => locked(async () => {
   const run = await getRun();
   if (run?.state !== 'running') return { ok: true };
-  await endCurrent({ ...run, queue: [] }, reason).catch(() => {}); // empty queue: openNext closes the window
+  await endCurrent({ ...run, queue: [] }, reason).catch(() => {/* empty */}); // empty queue: openNext closes the window
   const after = await getRun();
   await setRun({ ...after, state: 'stopped', reason });
   return { ok: true };
@@ -105,7 +105,7 @@ export const onTimeout = () => locked(async () => {
   if (run?.state === 'running' && run.current) await endCurrent(run, 'timed out');
 });
 
-export const onTabRemoved = (tabId, { isWindowClosing } = {}) => {
+export const onTabRemoved = (tabId, { isWindowClosing } = {/* empty */}) => {
   getRun().then((run) => {
     if (run?.state !== 'running' || run.current?.tabId !== tabId) return;
     return isWindowClosing ? stopRun('window closed') : finishSite(tabId, 'tab closed');

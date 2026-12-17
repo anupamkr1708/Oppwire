@@ -12,7 +12,7 @@ export async function installUpdate(update: Update, backend: Backend): Promise<v
   try {
     await update.install();
   } catch (e) {
-    await backend.start().catch(() => {}); // the install error is the one to show
+    await backend.start().catch(() => {/* empty */}); // the install error is the one to show
     throw e;
   }
 }

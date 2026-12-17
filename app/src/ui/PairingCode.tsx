@@ -23,7 +23,7 @@ export function PairingCode({ code, secondsLeft, totalSeconds = 300, steps, onCo
         {expired ? null : <Button variant="ghost" size="sm" onClick={onRegenerate}>New code</Button>}
       </div>
       {steps && steps.length ? (
-        <ol className="ow-pair__steps">{steps.map((s, i) => <li key={i}><span className="ow-pair__n">{i + 1}</span><span>{s}</span></li>)}</ol>
+        <ol className="ow-pair__steps">{steps.map((s, i) => <li key={s}><span className="ow-pair__n">{i + 1}</span><span>{s}</span></li>)}</ol>
       ) : null}
     </div>
   );

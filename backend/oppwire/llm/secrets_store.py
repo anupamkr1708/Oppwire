@@ -1,8 +1,12 @@
 """API keys live only in the OS keychain. No file fallback on purpose: if there is no keychain, saving a key fails."""
 from __future__ import annotations
 
+import logging
+
 import keyring
 from keyring.errors import KeyringError, PasswordDeleteError
+
+log = logging.getLogger("oppwire.secrets")
 
 SERVICE = "oppwire"
 KEYED_PROVIDERS = ("anthropic", "openai_compat", "gemini", "openrouter")
@@ -29,7 +33,7 @@ class SecretStore:
         try:
             keyring.delete_password(SERVICE, provider)
         except PasswordDeleteError:
-            pass
+            log.debug("no stored key for %s, nothing to delete", provider)  # idempotent delete
         except KeyringError:
             raise SecretStoreError("OS keychain is not available") from None
 

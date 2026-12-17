@@ -63,7 +63,7 @@ export function Today({ go }: { go: (r: Route) => void }) {
             <Icon name="eye-off" size={16} />
             <span><span className="hidden-row__n mono">{lowCount}</span> low-priority posts hidden</span>
           </button>
-          {showLow ? <PostCards posts={low} compact /> : null}
+          {showLow ? <PostCards posts={low} isCompact /> : null}
         </section>
       ) : null}
     </Screen>

@@ -9,7 +9,7 @@ const $ = (id) => document.getElementById(id);
 // Never overwrite a field the person is typing in: render() re-runs every few seconds.
 const setVal = (el, v) => { if (document.activeElement !== el) el.value = v; };
 const patchAuto = (auto) => setSettings({ auto });
-const refreshBadge = () => chrome.runtime.sendMessage({ type: 'refresh' }).catch(() => {});
+const refreshBadge = () => chrome.runtime.sendMessage({ type: 'refresh' }).catch(() => {/* empty */});
 
 async function render() {
   const [token, status, settings, queued, health] = await Promise.all([getToken(), getStatus(), getSettings(), queuedCount(), checkHealth()]);
@@ -42,7 +42,7 @@ async function render() {
   renderAuto(settings.auto, (await chrome.storage.local.get('autorun')).autorun);
 }
 
-const autoRows = {};
+const autoRows = {/* empty */};
 function buildAuto() {
   $('auto-sites').replaceChildren(...SITES.map((s) => {
     const row = document.createElement('div');
@@ -96,7 +96,7 @@ $('auto-run').addEventListener('click', async () => {
   $('auto-msg').textContent = r?.ok ? '' : r?.error ?? 'Could not start.';
   await render();
 });
-$('auto-stop').addEventListener('click', async () => { await chrome.runtime.sendMessage({ type: 'auto-stop' }).catch(() => {}); await render(); });
+$('auto-stop').addEventListener('click', async () => { await chrome.runtime.sendMessage({ type: 'auto-stop' }).catch(() => {/* empty */}); await render(); });
 
 $('save-port').addEventListener('click', async () => {
   const port = Number($('port').value);

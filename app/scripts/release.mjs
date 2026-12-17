@@ -42,7 +42,7 @@ export function bumpVersions(version, root) {
 }
 
 export function latestJson(version, repo, dir, now) {
-  const platforms = {};
+  const platforms = {/* empty */};
   for (const [platform, suffix] of Object.entries(UPDATES)) {
     const name = `Oppwire-${version}-${suffix}`;
     if (!existsSync(join(dir, name)) || !existsSync(join(dir, `${name}.sig`))) throw new Error(`No signed update for ${platform}: ${name}`);

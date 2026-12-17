@@ -8,7 +8,7 @@ const AUTO_DEFAULT = { enabled: false, onStartup: false, everyHours: 0, speed: '
 const AUTO_SITE_DEFAULT = { enabled: false, target: 50 };
 
 export async function getSettings() {
-  const { settings = {} } = await store().get('settings');
+  const { settings = {/* empty */} } = await store().get('settings');
   const sites = Object.fromEntries(SITES.map((s) => [s, settings.sites?.[s] ?? true]));
   const auto = { ...AUTO_DEFAULT, ...settings.auto };
   auto.sites = Object.fromEntries(SITES.map((s) => [s, { ...AUTO_SITE_DEFAULT, ...settings.auto?.sites?.[s] }]));
@@ -18,7 +18,7 @@ export async function getSettings() {
 export async function setSettings(patch) {
   const cur = await getSettings();
   const auto = { ...cur.auto, ...patch.auto, sites: { ...cur.auto.sites } };
-  for (const [s, v] of Object.entries(patch.auto?.sites ?? {})) auto.sites[s] = { ...auto.sites[s], ...v };
+  for (const [s, v] of Object.entries(patch.auto?.sites ?? {/* empty */})) auto.sites[s] = { ...auto.sites[s], ...v };
   const next = { ...cur, ...patch, sites: { ...cur.sites, ...patch.sites }, auto };
   await store().set({ settings: next });
   return next;

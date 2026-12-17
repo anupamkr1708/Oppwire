@@ -1,7 +1,7 @@
 import { cx } from './cx';
 import type { CalendarCellProps } from './types';
 
-export function CalendarCell({ day, events = [], today, selected, outside, maxEvents = 3 }: CalendarCellProps) {
+export function CalendarCell({ day, events = [], isToday: today, isSelected: selected, isOutside: outside, maxEvents = 3 }: CalendarCellProps) {
   return (
     <div className={cx('ow-cal', outside && 'is-outside', today && 'is-today', selected && 'is-selected')}>
       <span className="ow-cal__day" aria-label={today ? `Today, ${day}` : undefined}>{day}</span>

@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { feedbackSync, pastFeedback, type Outbox } from './feedbackSync.ts';
 
-const box = () => { let v: Outbox = {}; return { load: () => v, save: (n: Outbox) => { v = n; } }; };
+const box = () => { let v: Outbox = {/* empty */}; return { load: () => v, save: (n: Outbox) => { v = n; } }; };
 const fail = (status?: number) => async () => { throw Object.assign(new Error('no'), { status }); };
 
 test('merges patches for one post and sends once', async () => {
@@ -11,7 +11,7 @@ test('merges patches for one post and sends once', async () => {
   s.add('a', { saved: true }); s.add('a', { done: true });
   assert.equal(await s.flush(), true);
   assert.deepEqual(sent, [['a', { saved: true, done: true }]]);
-  assert.deepEqual(b.load(), {});
+  assert.deepEqual(b.load(), {/* empty */});
 });
 
 test('keeps the patch while the backend is down', async () => {
@@ -27,7 +27,7 @@ test('drops a post the backend does not have and carries on', async () => {
   s.add('gone', { saved: true }); s.add('b', { saved: true });
   await s.flush();
   assert.deepEqual(sent, ['b']);
-  assert.deepEqual(b.load(), {});
+  assert.deepEqual(b.load(), {/* empty */});
 });
 
 test('a change made while sending is not lost', async () => {
@@ -36,7 +36,7 @@ test('a change made while sending is not lost', async () => {
   s.add('a', { dismissed: true });
   await s.flush(); await s.flush();
   assert.deepEqual(sent, [{ dismissed: true }, { dismissed: false }]);
-  assert.deepEqual(b.load(), {});
+  assert.deepEqual(b.load(), {/* empty */});
 });
 
 test('past clicks are queued once: only what was saved, done or dismissed', () => {

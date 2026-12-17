@@ -12,7 +12,7 @@ export function useUpdate() {
   const [error, setError] = useState<string | null>(null);
   useEffect(() => {
     // Offline, `tauri dev` and builds without an update key all reject here: no banner.
-    if (backend.inTauri()) check().then(setUpdate).catch(() => {});
+    if (backend.inTauri()) check().then(setUpdate).catch(() => {/* empty */});
   }, []);
   const install = () => {
     if (!update || busy) return;

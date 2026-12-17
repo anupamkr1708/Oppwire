@@ -12,7 +12,7 @@ import { Tooltip } from './Tooltip';
 import { WhyRanked } from './WhyRanked';
 import type { DetailPanelProps } from './types';
 
-export function DetailPanel({ post, defaultTab = 'summary', overlay, onClose, onOpen, onSave, onDone, onDismiss, onReclassify, onCorrect }: DetailPanelProps) {
+export function DetailPanel({ post, defaultTab = 'summary', isOverlay: overlay, onClose, onOpen, onSave, onDone, onDismiss, onReclassify, onCorrect }: DetailPanelProps) {
   const [tab, setTab] = useState<string>(defaultTab);
   let body;
   if (tab === 'original') {
@@ -27,7 +27,7 @@ export function DetailPanel({ post, defaultTab = 'summary', overlay, onClose, on
       </div>
     );
   } else if (tab === 'why') {
-    body = <WhyRanked onReclassify={onReclassify ?? (() => {})} {...(post.why ?? {})} priority={post.priority} category={post.category} onCorrect={onCorrect} />;
+    body = <WhyRanked onReclassify={onReclassify ?? (() => {/* empty */})} {...(post.why ?? {/* empty */})} priority={post.priority} category={post.category} onCorrect={onCorrect} />;
   } else if (tab === 'notes') {
     body = <Textarea label="Notes" placeholder="Only you see these. Saved as you type." defaultValue={post.notes} rows={5} />;
   } else {
@@ -51,7 +51,7 @@ export function DetailPanel({ post, defaultTab = 'summary', overlay, onClose, on
         <span className="ow-detail__author">{post.author}</span>
         <span className="ow-card__seen">{post.seenAgo ? `seen ${post.seenAgo} ago` : ''}</span>
         <span className="ow-card__spacer" />
-        <Tooltip content="Close panel" kbd="esc" side="bottom"><Button variant="ghost" size="sm" iconOnly icon="x" aria-label="Close panel (esc)" onClick={onClose} /></Tooltip>
+        <Tooltip content="Close panel" kbd="esc" side="bottom"><Button variant="ghost" size="sm" isIconOnly icon="x" aria-label="Close panel (esc)" onClick={onClose} /></Tooltip>
       </header>
       <div className="ow-detail__titlebox">
         {post.title ? <h2 className="ow-detail__title">{post.title}</h2> : null}
@@ -63,7 +63,7 @@ export function DetailPanel({ post, defaultTab = 'summary', overlay, onClose, on
       </div>
       <div className="ow-detail__actions">
         <Button variant="primary" size="sm" icon="external-link" kbd="o" onClick={onOpen}>Open original</Button>
-        <Button variant="secondary" size="sm" icon={post.saved ? 'bookmark-check' : 'bookmark'} onClick={onSave}>{post.saved ? 'Saved' : 'Save'}</Button>
+        <Button variant="secondary" size="sm" icon={post.isSaved ? 'bookmark-check' : 'bookmark'} onClick={onSave}>{post.isSaved ? 'Saved' : 'Save'}</Button>
         <Button variant="secondary" size="sm" icon="check" onClick={onDone}>Done</Button>
         <Button variant="ghost" size="sm" icon="x" onClick={onDismiss}>Dismiss</Button>
       </div>

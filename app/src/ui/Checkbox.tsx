@@ -3,7 +3,7 @@ import { cx, useControlled } from './cx';
 import { Icon } from './Icon';
 import type { CheckboxProps } from './types';
 
-export function Checkbox({ label, hint, checked, defaultChecked, onChange, disabled, id: givenId }: CheckboxProps) {
+export function Checkbox({ label, hint, isChecked: checked, isDefaultChecked: defaultChecked, onChange, isDisabled: disabled, id: givenId }: CheckboxProps) {
   const auto = useId();
   const id = givenId ?? auto;
   const [on, set] = useControlled(checked, !!defaultChecked);

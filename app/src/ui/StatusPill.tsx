@@ -14,7 +14,7 @@ export function StatusPill({ status, children }: StatusPillProps) {
   const s = STATUS[status] ?? STATUS.idle;
   return (
     <span className={`ow-pill ow-pill--${s.tone}`} role="status">
-      <Icon name={s.icon} size={13} spin={s.spin} />{children || s.label}
+      <Icon name={s.icon} size={13} isSpinning={s.spin} />{children || s.label}
     </span>
   );
 }

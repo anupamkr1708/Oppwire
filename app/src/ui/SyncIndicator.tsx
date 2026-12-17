@@ -12,7 +12,7 @@ export function SyncIndicator({ state, count, detail, title, onClick }: SyncIndi
   const st = SYNC[state] ?? SYNC.idle;
   return (
     <button type="button" className={`ow-sync ow-sync--${st.tone}`} title={title} onClick={onClick}>
-      <Icon name={st.icon} size={14} spin={st.spin} />
+      <Icon name={st.icon} size={14} isSpinning={st.spin} />
       <span>{st.text}</span>
       {count != null ? <span className="ow-sync__num">{count}</span> : null}
       {detail ? <span className="ow-sync__detail">{detail}</span> : null}

@@ -1,7 +1,7 @@
 import { cx, useControlled } from './cx';
 import type { SwitchProps } from './types';
 
-export function Switch({ label, checked, defaultChecked, onChange, disabled }: SwitchProps) {
+export function Switch({ label, isChecked: checked, isDefaultChecked: defaultChecked, onChange, isDisabled: disabled }: SwitchProps) {
   const [on, set] = useControlled(checked, !!defaultChecked);
   const toggle = () => {
     if (disabled) return;

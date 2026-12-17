@@ -8,14 +8,14 @@ const page = (html = '', url = 'https://x.com/home') => {
   return window;
 };
 
-function harness({ html, url, site = 'x', target = 5, seenPerStep = 1, ...o } = {}) {
+function harness({ html, url, site = 'x', target = 5, seenPerStep = 1, ...o } = {/* empty */}) {
   const w = page(html, url);
   const calls = { scroll: [], finish: null };
   const listeners = [];
   let seen = 0; let steps = 0;
   const win = Object.assign(Object.create(w), {
     location: w.location, innerHeight: 1000,
-    addEventListener: (_n, f) => listeners.push(f), removeEventListener: () => {},
+    addEventListener: (_n, f) => listeners.push(f), removeEventListener: () => {/* empty */},
     scrollBy: (a) => { calls.scroll.push(a.top); steps++; seen += seenPerStep; },
   });
   const sc = createAutoScroller({

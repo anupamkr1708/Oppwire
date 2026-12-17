@@ -22,7 +22,7 @@ export function PostCard(p: PostCardProps) {
   const stop = (fn?: () => void) => (e: React.MouseEvent) => { e.stopPropagation(); fn?.(); };
   return (
     <article
-      className={cx('ow-card', `ow-card--${state}`, p.compact && 'ow-card--compact')}
+      className={cx('ow-card', `ow-card--${state}`, p.isCompact && 'ow-card--compact')}
       tabIndex={0}
       aria-selected={state === 'selected' ? 'true' : undefined}
       onClick={p.onSelect}
@@ -34,10 +34,10 @@ export function PostCard(p: PostCardProps) {
         <span className="ow-card__seen">{`seen ${p.seenAgo} ago`}</span>
         <span className="ow-card__spacer" />
         <div className="ow-card__actions">
-          <Tooltip content="Open original" kbd="o" side="bottom"><Button variant="ghost" size="sm" iconOnly icon="external-link" aria-label="Open original (o)" onClick={stop(p.onOpen)} /></Tooltip>
-          <Tooltip content={p.saved ? 'Saved' : 'Save'} kbd="s" side="bottom"><Button variant="ghost" size="sm" iconOnly icon="bookmark" aria-label={p.saved ? 'Saved (s)' : 'Save (s)'} className={p.saved ? 'is-active' : undefined} onClick={stop(p.onSave)} /></Tooltip>
-          <Tooltip content="Dismiss" kbd="d" side="bottom"><Button variant="ghost" size="sm" iconOnly icon="x" aria-label="Dismiss (d)" onClick={stop(p.onDismiss)} /></Tooltip>
-          <Tooltip content="Mark done" kbd="e" side="bottom"><Button variant="ghost" size="sm" iconOnly icon="check" aria-label="Mark done (e)" onClick={stop(p.onDone)} /></Tooltip>
+          <Tooltip content="Open original" kbd="o" side="bottom"><Button variant="ghost" size="sm" isIconOnly icon="external-link" aria-label="Open original (o)" onClick={stop(p.onOpen)} /></Tooltip>
+          <Tooltip content={p.isSaved ? 'Saved' : 'Save'} kbd="s" side="bottom"><Button variant="ghost" size="sm" isIconOnly icon="bookmark" aria-label={p.isSaved ? 'Saved (s)' : 'Save (s)'} className={p.isSaved ? 'is-active' : undefined} onClick={stop(p.onSave)} /></Tooltip>
+          <Tooltip content="Dismiss" kbd="d" side="bottom"><Button variant="ghost" size="sm" isIconOnly icon="x" aria-label="Dismiss (d)" onClick={stop(p.onDismiss)} /></Tooltip>
+          <Tooltip content="Mark done" kbd="e" side="bottom"><Button variant="ghost" size="sm" isIconOnly icon="check" aria-label="Mark done (e)" onClick={stop(p.onDone)} /></Tooltip>
         </div>
         <PriorityBars value={p.priority} />
       </div>

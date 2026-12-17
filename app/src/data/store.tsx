@@ -47,7 +47,7 @@ export const useStore = (): Store => {
 
 const EMPTY_PREFS: Preferences = { keywords: [], topics: [], locations: [], roleTypes: [], blockedAuthors: [], blockedKeywords: [] };
 const outbox = feedbackSync(
-  { load: () => getSetting<Outbox>('feedbackOutbox', {}), save: (o) => setSetting('feedbackOutbox', o) },
+  { load: () => getSetting<Outbox>('feedbackOutbox', {/* empty */}), save: (o) => setSetting('feedbackOutbox', o) },
   backend.putFeedback,
 );
 const POLL_MS = 15_000;
@@ -60,7 +60,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
   const [backendError, setBackendError] = useState<string | null>(null);
   const [livePosts, setLivePosts] = useState<Post[]>([]);
   const [postsLoading, setPostsLoading] = useState(mode === 'live');
-  const [flags, setFlags] = useState<Record<string, PostFlags>>(() => getSetting('postFlags', {}));
+  const [flags, setFlags] = useState<Record<string, PostFlags>>(() => getSetting('postFlags', {/* empty */}));
   const [liveDevices, setLiveDevices] = useState<PairedBrowser[]>([]);
   const [mockDevices, setMockDevices] = useState<PairedBrowser[]>(MOCK_BROWSERS);
   const [mockSources, setMockSources] = useState<SourceInfo[]>(MOCK_SOURCES);
@@ -89,11 +89,11 @@ export function StoreProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     if (!live) { setConnection('online'); setPostsLoading(false); return; }
     let stop = false;
-    const stopRef = { current: () => {} };
+    const stopRef = { current: () => {/* empty */} };
     (async () => {
       try { await backend.connect(); } catch (e) { if (!stop) { setBackendError(String((e as Error).message ?? e)); setConnection('offline'); setRetryIn(0); } return; }
       if (!getSetting('feedbackBackfilled', false)) {
-        for (const [id, patch] of pastFeedback(getSetting<Record<string, PostFlags>>('postFlags', {}))) outbox.add(id, patch);
+        for (const [id, patch] of pastFeedback(getSetting<Record<string, PostFlags>>('postFlags', {/* empty */}))) outbox.add(id, patch);
         setSetting('feedbackBackfilled', true);
       }
       const tick = async () => {
@@ -109,13 +109,13 @@ export function StoreProvider({ children }: { children: ReactNode }) {
             const edited = prefsSaved.current;
             adopt.current = false; prefsSaved.current = true;
             setPrefsState((cur) => {
-              const next = { ...cur, ...(edited ? {} : { keywords: llm.settings.prefs.interests, blockedKeywords: llm.settings.prefs.avoid }), blockedAuthors: [...new Set([...cur.blockedAuthors, ...media.settings.blocked_authors])] };
+              const next = { ...cur, ...(edited ? {/* empty */} : { keywords: llm.settings.prefs.interests, blockedKeywords: llm.settings.prefs.avoid }), blockedAuthors: [...new Set([...cur.blockedAuthors, ...media.settings.blocked_authors])] };
               setSetting('prefs', next);
               return next;
             });
           } else {
             // Every poll, so an edit made while offline still arrives. Unchanged lists are not written.
-            backend.syncBlockedAuthors(blocked.current).catch(() => {});
+            backend.syncBlockedAuthors(blocked.current).catch(() => {/* empty */});
           }
           setConnection('online'); setBackendError(null);
         } catch (e) { if (!stop) { setConnection('offline'); setBackendError(String((e as Error).message)); } }
@@ -142,14 +142,14 @@ export function StoreProvider({ children }: { children: ReactNode }) {
       ? { ...p, category, deadlineVerb: category === 'event' ? 'Starts' : 'Closes', classifier: p.classifier && { ...p.classifier, corrected: true } }
       : p)));
     outbox.add(id, { category });
-    void outbox.flush().then(backend.fetchPosts).then(setLivePosts).catch(() => {}); // offline: the next poll sends it
+    void outbox.flush().then(backend.fetchPosts).then(setLivePosts).catch(() => {/* empty */}); // offline: the next poll sends it
   }, [live]);
   const setPrefs = useCallback((p: Preferences) => {
     setPrefsState(p); setSetting('prefs', p); prefsSaved.current = true;
     // Keywords, topics, locations and roles are all interests to the classifier; blocked keywords are what to avoid.
     if (live && connection === 'online') {
-      backend.getLlm().then((v) => backend.putLlm({ ...v.settings, prefs: { interests: interestsFrom(p), avoid: p.blockedKeywords.slice(0, 20) } })).catch(() => {});
-      if (!adopt.current) backend.syncBlockedAuthors(p.blockedAuthors).catch(() => {});
+      backend.getLlm().then((v) => backend.putLlm({ ...v.settings, prefs: { interests: interestsFrom(p), avoid: p.blockedKeywords.slice(0, 20) } })).catch(() => {/* empty */});
+      if (!adopt.current) backend.syncBlockedAuthors(p.blockedAuthors).catch(() => {/* empty */});
     }
   }, [live, connection]);
   const setRules = useCallback((r: BoostRule[]) => { setRulesState(r); setSetting('rules', r); }, []);

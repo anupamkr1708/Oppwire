@@ -13,7 +13,7 @@ export function WhyRanked({ priority, matched, boosts, classifier, model, confid
       <div className="ow-why__row">
         <span className="ow-why__k">Priority</span>
         <span className="ow-why__v">
-          <PriorityBars value={priority} showValue />
+          <PriorityBars value={priority} isValueShown />
           {taste ? <span className="ow-why__mono ow-why__faint">{taste > 0 ? '+1, like posts you keep' : '-1, like posts you dismiss'}</span> : null}
         </span>
       </div>

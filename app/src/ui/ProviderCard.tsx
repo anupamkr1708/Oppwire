@@ -3,7 +3,7 @@ import { Icon } from './Icon';
 import { StatusPill } from './StatusPill';
 import type { ProviderCardProps } from './types';
 
-export function ProviderCard({ name, description, icon, selected, meta, status, statusLabel, onSelect }: ProviderCardProps) {
+export function ProviderCard({ name, description, icon, isSelected: selected, meta, status, statusLabel, onSelect }: ProviderCardProps) {
   return (
     <button type="button" role="radio" aria-checked={selected ? 'true' : 'false'} className={cx('ow-provider', selected && 'is-selected')} onClick={onSelect}>
       <span className="ow-provider__head">

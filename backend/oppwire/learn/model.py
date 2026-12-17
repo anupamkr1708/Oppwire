@@ -28,11 +28,11 @@ def fit(X: np.ndarray, y: list[str], sample_weight: np.ndarray, l2: float = 1e-3
     w = sample_weight * len(y) / (len(classes) * rows[index])  # by row count: a rare class counts as much as a common one
     w = (w / w.sum()).astype(np.float32)[:, None]
     target = np.eye(len(classes), dtype=np.float32)[index]
-    X = X.astype(np.float32)
-    weights = np.zeros((len(classes), X.shape[1]), dtype=np.float32)
+    feats = X.astype(np.float32)
+    weights = np.zeros((len(classes), feats.shape[1]), dtype=np.float32)
     bias = np.zeros(len(classes), dtype=np.float32)
     for _ in range(epochs):
-        error = w * (_softmax(X @ weights.T + bias) - target)
-        weights -= lr * (error.T @ X + l2 * weights)
+        error = w * (_softmax(feats @ weights.T + bias) - target)
+        weights -= lr * (error.T @ feats + l2 * weights)
         bias -= lr * error.sum(axis=0)
     return LogReg(classes, weights, bias)

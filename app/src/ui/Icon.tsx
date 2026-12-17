@@ -20,7 +20,7 @@ const ICONS: Record<IconName, LucideIcon> = {
   'file-text': FileText, 'trash-2': Trash2,
 };
 
-export function Icon({ name, size = 16, strokeWidth = 1.75, spin, title, className }: IconProps) {
+export function Icon({ name, size = 16, strokeWidth = 1.75, isSpinning: spin, title, className }: IconProps) {
   const Glyph = ICONS[name];
   return (
     <Glyph

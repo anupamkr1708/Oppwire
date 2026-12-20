@@ -1,3 +1,4 @@
+import { RUN_ALARM } from '../background/scheduler.js';
 import { checkHealth } from '../lib/api.js';
 import { pair, unpair } from '../lib/pairing.js';
 import { queuedCount } from '../lib/queue.js';
@@ -13,11 +14,11 @@ const refreshBadge = () => chrome.runtime.sendMessage({ type: 'refresh' }).catch
 
 async function render() {
   const [token, status, settings, queued, health] = await Promise.all([getToken(), getStatus(), getSettings(), queuedCount(), checkHealth()]);
-  setVal($('port'), settings.port);
+  if (!$('save-port').disabled) setVal($('port'), settings.port);
   $('queued').textContent = queued;
   const paired = !!token && !status.authFailed;
   $('pair-toggle').hidden = paired;
-  if (paired) $('pair-pop').hidden = true;
+  if (paired) setPairOpen(false);
   $('unpair').disabled = !token;
   let text; let cls = 'bad';
   if (!health.ok) text = `Backend not reachable on port ${settings.port} (${health.error}). Is the Oppwire app running?`;
@@ -28,7 +29,11 @@ async function render() {
   $('status').className = cls;
   for (const s of SITES) siteBoxes[s].checked = settings.sites[s]; // built once, so keyboard focus survives a refresh
   $('overlay').checked = settings.overlay;
-  renderAuto(settings.auto, (await chrome.storage.local.get('autorun')).autorun);
+  const { auto } = settings;
+  const alarm = auto.enabled && auto.everyHours > 0
+    ? await chrome.alarms?.get?.(RUN_ALARM)?.catch(() => null)
+    : null;
+  renderAuto(auto, (await chrome.storage.local.get('autorun')).autorun, alarm);
 }
 
 const siteBoxes = {/* empty */};
@@ -70,7 +75,7 @@ function buildAuto() {
   $('auto-hours').addEventListener('change', (e) => { const v = Math.floor(Number(e.target.value)); if (v >= 0 && v <= 168) patchAuto({ everyHours: v }); });
 }
 
-function renderAuto(auto, run) {
+function renderAuto(auto, run, alarm) {
   $('auto-enabled').checked = auto.enabled;
   $('auto-startup').checked = auto.onStartup;
   $('auto-speed').value = auto.speed;
@@ -89,6 +94,7 @@ function renderAuto(auto, run) {
       else if (r) lines.push([NAMES[s], `${r.collected} collected, ${r.status === 'done' ? 'done' : `stopped (${r.reason})`}`]);
     }
   }
+  if (alarm?.scheduledTime) lines.push(['Next auto run', new Date(alarm.scheduledTime).toLocaleString()]);
   $('auto-status').replaceChildren(...lines.map(([a, b]) => {
     const d = document.createElement('div');
     d.append(Object.assign(document.createElement('span'), { textContent: a }), Object.assign(document.createElement('span'), { textContent: b }));
@@ -104,16 +110,41 @@ $('auto-run').addEventListener('click', async () => {
 $('auto-stop').addEventListener('click', async () => { await chrome.runtime.sendMessage({ type: 'auto-stop' }).catch(() => {/* empty */}); await render(); });
 
 $('save-port').addEventListener('click', async () => {
-  const port = Number($('port').value);
-  if (Number.isInteger(port) && port >= 1024 && port <= 65535) { await setSettings({ port }); await render(); }
+  const input = $('port');
+  const message = $('port-msg');
+  const port = Number(input.value);
+  if (!Number.isInteger(port) || port < 1024 || port > 65535) {
+    message.textContent = 'Port must be a whole number from 1024 to 65535.';
+    return;
+  }
+  $('save-port').disabled = true;
+  message.textContent = '';
+  try {
+    await setSettings({ port });
+  } catch {
+    if (Number(input.value) === port) message.textContent = 'Could not save the port. Try again.';
+    return;
+  } finally {
+    $('save-port').disabled = false;
+  }
+  if (Number(input.value) !== port) return;
+  message.textContent = `Saved. Using port ${port}.`;
+  await render();
 });
-$('pair-toggle').addEventListener('click', () => {
-  const pop = $('pair-pop');
-  pop.hidden = !pop.hidden;
-  $('pair-toggle').setAttribute('aria-expanded', String(!pop.hidden));
-  if (!pop.hidden) $('code').focus();
+$('port').addEventListener('input', () => { $('port-msg').textContent = ''; });
+
+function setPairOpen(open) {
+  $('pair-pop').hidden = !open;
+  $('pair-toggle').setAttribute('aria-expanded', String(open));
+  if (open) $('code').focus();
+}
+
+$('pair-toggle').addEventListener('click', () => setPairOpen($('pair-pop').hidden));
+document.addEventListener('keydown', (e) => {
+  if (e.key !== 'Escape' || $('pair-pop').hidden) return;
+  setPairOpen(false);
+  $('pair-toggle').focus();
 });
-document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { $('pair-pop').hidden = true; $('pair-toggle').setAttribute('aria-expanded', 'false'); } });
 $('pair').addEventListener('click', async () => {
   $('pair-msg').textContent = '';
   try { await pair($('code').value, $('profile').value); $('code').value = ''; await refreshBadge(); } catch (e) { $('pair-msg').textContent = e.message; }
@@ -121,7 +152,11 @@ $('pair').addEventListener('click', async () => {
 });
 $('flush').addEventListener('click', async () => {
   // The worker owns the upload, queue removal and badge even if this popup closes.
-  await chrome.runtime.sendMessage({ type: 'flush-now' }).catch(() => {/* empty */});
+  const result = await chrome.runtime.sendMessage({ type: 'flush-now' }).catch(() => null);
+  const parts = result ? [`${result.sent ?? 0} sent`] : ['no response from the worker'];
+  if (result?.dropped) parts.push(`${result.dropped} dropped`);
+  if (result?.reason && result.reason !== 'ok') parts.push(result.reason);
+  $('flush-msg').textContent = `Flush: ${parts.join(', ')}.`;
   await render();
 });
 $('unpair').addEventListener('click', async () => { await unpair(); await refreshBadge(); await render(); });
